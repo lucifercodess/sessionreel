@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Demo shop</title>
+    <style>
+      body { font: 15px/1.5 system-ui, sans-serif; margin: 0; background: #f4f5f7; color: #1d2433; }
+      header { background: #2f4b7c; color: #fff; padding: 14px 24px; font-weight: 600; }
+      main { max-width: 760px; margin: 24px auto; padding: 0 16px; display: grid; gap: 18px; }
+      .card { background: #fff; border-radius: 10px; padding: 18px; box-shadow: 0 1px 3px #0002; }
+      label { display: block; margin: 8px 0 4px; font-size: 13px; color: #556; }
+      input, select, textarea { width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #ccd; border-radius: 6px; font: inherit; }
+      button { margin-top: 12px; padding: 8px 14px; border: 0; border-radius: 6px; background: #2f4b7c; color: #fff; font: inherit; cursor: pointer; }
+      ul { padding-left: 18px; }
+      .product { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #eee; }
+      .product button { margin: 0; }
+      .muted { color: #778; font-size: 13px; }
+      .tall { height: 900px; display: flex; align-items: flex-end; }
+    </style>
+  </head>
+  <body>
+    <header>Demo shop</header>
+    <main>
+      <section class="card">
+        <h3>Products</h3>
+        <div class="product"><span>Desk lamp, $24.50</span><button data-name="Desk lamp">Add</button></div>
+        <div class="product"><span>Mug, $8.75</span><button data-name="Mug">Add</button></div>
+        <div class="product"><span>Backpack, $48.00</span><button data-name="Backpack">Add</button></div>
+        <p class="muted">Cart: <span id="cart">empty</span></p>
+      </section>
+      <section class="card">
+        <h3>Checkout</h3>
+        <form id="checkout">
+          <label for="name">Name</label><input id="name" autocomplete="name" />
+          <label for="email">Email</label><input id="email" type="email" />
+          <label for="card">Card number</label><input id="card" autocomplete="cc-number" />
+          <label for="password">Account password</label><input id="password" type="password" />
+          <label for="ship">Shipping</label>
+          <select id="ship"><option>Standard</option><option>Express</option></select>
+          <label for="note">Note</label><textarea id="note" rows="2"></textarea>
+          <label><input id="gift" type="checkbox" style="width:auto" /> This is a gift</label>
+          <button type="submit">Place order</button>
+          <p class="muted" id="status"></p>
+        </form>
+      </section>
+      <section class="card tall"><p class="muted">Bottom of the page, scroll down here to test scrolling.</p></section>
+    </main>
+    <script type="module" src="/src/demo/main.ts"></script>
+  </body>
+</html>
